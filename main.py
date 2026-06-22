@@ -4,14 +4,14 @@ app = Flask(__name__)
 
 python_post_var = [
     {
-        "name":"Arsh Dhillon",
+        "author":"Arsh Dhillon",
         "title":"Bonzo, the dog",
         "content":"Bonzo is a very naughty dog",
         "posted":"23 June 2026"
     }
-
+    ,
     {
-        "name":"Bonzo",
+        "author":"Bonzo",
         "title":"Arsh, the human",
         "content":"Arsh is a very naughty bro",
         "posted":"23 June 2026"
@@ -21,9 +21,12 @@ python_post_var = [
 @app.route("/")
 @app.route("/home")
 def home():
-    return render_template('home.html', home_post_var = python_post_var)
+    return render_template('home.html', home_post_var = python_post_var,title="Bonzo")
 
 
 @app.route("/about")
 def about():
     return render_template('about.html')
+
+if(__name__ == '__main__'):
+    app.run(debug=True)
