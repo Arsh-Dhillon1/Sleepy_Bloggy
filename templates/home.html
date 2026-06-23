@@ -1,20 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% if title %}
-        <title>Flask Blog for {{title}}</title>
-    {% else %}
-        <title>Home Page</title>
-    {% endif %}
-</head>
-<body>
-    
+{% extends "layout.html" %}
+{%  block content %}
+
     {% for post in home_post_var %}
         <h1>{{post.title}}</h1>
         <p>By {{post.author}} on {{post.posted}}</p>
         <p>{{post.content}}</p>
     {% endfor %}
-</body>
-</html>
+
+{%  endblock %}
